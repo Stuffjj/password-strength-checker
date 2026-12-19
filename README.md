@@ -164,12 +164,14 @@ Important: Use test passwords only. Do not enter your real personal passwords in
 
 ## 8. Screenshots
 
-Add screenshots of the application here:
+### Home Page
+![Home Page](screenshots/home.png)
 
-- Home Page
-- Analysis History
-- About Page
+### Analysis History
+![Analysis History](screenshots/history.png)
 
+### About Page
+![About Page](screenshots/about.png)
 ## 9. Project Objective
 
 The main objective is to develop a practical cybersecurity application that demonstrates password security analysis, pattern detection, database integration, web development, and automated software testing.

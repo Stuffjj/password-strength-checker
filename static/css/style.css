@@ -1,0 +1,403 @@
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FULL PAGE BACKGROUND
+========================================= */
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 255, 100, 0.13), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(0, 180, 80, 0.12), transparent 35%),
+        linear-gradient(135deg, #020b07, #052e16, #001a0d);
+
+    color: #ffffff;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+    padding: 55px 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #4ade80;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 12px;
+
+    text-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+}
+
+header p {
+    color: #a7c9b1;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    margin: 25px 0 35px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #bbf7d0;
+    text-decoration: none;
+
+    padding: 14px 25px;
+
+    border: 1px solid #166534;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #15803d;
+    color: #ffffff;
+    border-color: #22c55e;
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
+}
+
+/* =========================================
+   CHECKER CARD
+========================================= */
+
+.checker-card {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    background: rgba(11, 31, 20, 0.97);
+
+    padding: 45px;
+
+    border-radius: 20px;
+    border: 1px solid #166534;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(34, 197, 94, 0.08);
+}
+
+.checker-card h2 {
+    color: #dcfce7;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   PASSWORD INPUT
+========================================= */
+
+label {
+    display: block;
+    margin-bottom: 13px;
+
+    color: #bbf7d0;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.password-box {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 18px;
+
+    background: #07150d;
+    border: 1px solid #166534;
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-size: 17px;
+}
+
+input::placeholder {
+    color: #86a895;
+}
+
+input:focus {
+    outline: none;
+    border-color: #22c55e;
+
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    padding: 16px 25px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #15803d;
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #166534;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.2);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#analyzeBtn {
+    width: 100%;
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   RESULT AND SUGGESTIONS
+========================================= */
+
+.result,
+.suggestions {
+    background: #07150d;
+
+    padding: 30px;
+
+    border-radius: 13px;
+    border: 1px solid #14532d;
+
+    margin-top: 25px;
+}
+
+.result h3,
+.suggestions h3 {
+    color: #86efac;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   STRENGTH METER
+========================================= */
+
+.strength-meter {
+    height: 16px;
+    background: #1e293b;
+
+    border-radius: 10px;
+    margin: 20px 0;
+
+    overflow: hidden;
+}
+
+#strengthBar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+#strengthText {
+    color: #4ade80;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#scoreText {
+    color: #bbf7d0;
+    font-size: 16px;
+}
+
+/* =========================================
+   WARNING
+========================================= */
+
+.warning {
+    color: #f87171;
+
+    background: rgba(239, 68, 68, 0.12);
+
+    padding: 15px;
+    border-radius: 9px;
+
+    margin-top: 18px;
+}
+
+/* =========================================
+   SUGGESTIONS
+========================================= */
+
+.suggestions ul {
+    padding-left: 25px;
+    margin-top: 18px;
+}
+
+.suggestions li {
+    margin-bottom: 14px;
+
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESET BUTTON
+========================================= */
+
+.reset-button {
+    width: 100%;
+    margin-top: 25px;
+
+    background: #14532d;
+    border: 1px solid #166534;
+}
+
+.reset-button:hover {
+    background: #166534;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    color: #86a895;
+
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 35px 22px;
+    }
+
+    .checker-card {
+        padding: 30px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .checker-card {
+        padding: 20px;
+    }
+
+    .checker-card h2 {
+        font-size: 21px;
+    }
+
+    .password-box {
+        flex-wrap: wrap;
+    }
+
+    .password-box input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .main-navigation {
+        gap: 8px;
+    }
+
+    .nav-link {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .result,
+    .suggestions {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Password Strength Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .about-section {
+            background: #07150d;
+            padding: 28px;
+            border: 1px solid #14532d;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .about-section h2 {
+            color: #86efac;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .about-section p {
+            color: #e2e8f0;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .feature-list {
+            padding-left: 25px;
+        }
+
+        .feature-list li {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .technology-item {
+            background: #0b2818;
+            border: 1px solid #166534;
+            padding: 16px;
+            border-radius: 8px;
+            color: #bbf7d0;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .about-section {
+                padding: 20px;
+            }
+
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <header>
+            <h1>About This Project</h1>
+            <p>
+                Understanding password security through intelligent analysis
+            </p>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="main-navigation">
+
+            <a href="{{ url_for('home') }}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{{ url_for('history') }}" class="nav-link">
+                Analysis History
+            </a>
+
+            <a href="{{ url_for('about') }}"
+               class="nav-link active">
+                About
+            </a>
+
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="checker-card">
+
+            <!-- PROJECT OVERVIEW -->
+            <section class="about-section">
+
+                <h2>Project Overview</h2>
+
+                <p>
+                    Password Strength Checker is a Python-based cybersecurity
+                    project designed to evaluate password strength and identify
+                    common weaknesses.
+                </p>
+
+                <p>
+                    It uses password analysis, pattern detection and common
+                    password checks to provide useful security recommendations.
+                </p>
+
+            </section>
+
+            <!-- KEY FEATURES -->
+            <section class="about-section">
+
+                <h2>Key Features</h2>
+
+                <ul class="feature-list">
+                    <li>Password strength analysis using zxcvbn.</li>
+                    <li>Detection of repeated characters and predictable patterns.</li>
+                    <li>Identification of commonly used passwords.</li>
+                    <li>Personalized password security recommendations.</li>
+                    <li>Analysis history using SQLite.</li>
+                    <li>Interactive password visibility and strength meter.</li>
+                </ul>
+
+            </section>
+
+            <!-- TECHNOLOGIES USED -->
+            <section class="about-section">
+
+                <h2>Technologies Used</h2>
+
+                <div class="technology-grid">
+                    <div class="technology-item">Python</div>
+                    <div class="technology-item">Flask</div>
+                    <div class="technology-item">Flask-SQLAlchemy</div>
+                    <div class="technology-item">SQLite</div>
+                    <div class="technology-item">HTML5</div>
+                    <div class="technology-item">CSS3</div>
+                    <div class="technology-item">JavaScript</div>
+                    <div class="technology-item">zxcvbn</div>
+                </div>
+
+            </section>
+
+            <!-- SECURITY AND PRIVACY -->
+            <section class="about-section">
+
+                <h2>Security and Privacy</h2>
+
+                <p>
+                    The application stores password analysis results,
+                    including strength score and analysis time.
+                </p>
+
+                <p>
+                    Actual passwords are not stored in the database.
+                </p>
+
+                <p>
+                    This project is intended for educational and
+                    cybersecurity learning purposes.
+                </p>
+
+            </section>
+
+            <!-- DEVELOPER -->
+            <section class="about-section">
+
+                <h2>Developer</h2>
+
+                <p><strong>Project:</strong> Password Strength Checker</p>
+                <p><strong>Domain:</strong> Cybersecurity</p>
+                <p><strong>Purpose:</strong> Password security awareness</p>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Password Strength Checker | Cybersecurity Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

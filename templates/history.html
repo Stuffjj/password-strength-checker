@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | Password Strength Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-card {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 650px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #334b3d;
+            font-size: 15px;
+        }
+
+        .history-table th {
+            color: #86efac;
+            font-weight: bold;
+        }
+
+        .history-table td {
+            color: #e2e8f0;
+        }
+
+        .history-table tr:hover {
+            background: rgba(34, 197, 94, 0.08);
+        }
+
+        .history-count {
+            color: #bbf7d0;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        .empty-history {
+            color: #a7c9b1;
+            padding: 20px 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #38bdf8;
+            font-size: 15px;
+        }
+
+        .back-link:hover {
+            color: #86efac;
+        }
+
+        @media (max-width: 600px) {
+            .history-table th,
+            .history-table td {
+                padding: 12px 9px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <header>
+            <h1>Analysis History</h1>
+            <p>View your previous password security analysis results.</p>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="main-navigation">
+            <a href="{{ url_for('home') }}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="nav-link active">
+                Analysis History
+            </a>
+
+            <a href="{{ url_for('about') }}" class="nav-link">
+                About
+            </a>
+        </nav>
+
+        <!-- HISTORY SECTION -->
+        <main class="checker-card history-card">
+
+            <h2>Previous Analyses</h2>
+
+            <p class="history-count">
+                Total Records: {{ records|length }}
+            </p>
+
+            {% if records %}
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Score</th>
+                            <th>Strength</th>
+                            <th>Common Password</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record.id }}</td>
+
+                                <td>
+                                    {{ record.score }}/4
+                                </td>
+
+                                <td>
+                                    {{ record.strength }}
+                                </td>
+
+                                <td>
+                                    {{ "Yes" if record.common_password else "No" }}
+                                </td>
+
+                                <td>
+                                    {{ record.created_at.strftime('%d-%m-%Y %H:%M') }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <p class="empty-history">
+                    No password analysis records found.
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('home') }}" class="back-link">
+                ← Back to Password Checker
+            </a>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Password Strength Checker | Cybersecurity Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

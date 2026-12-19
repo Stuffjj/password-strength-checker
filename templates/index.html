@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>🔐 Password Strength Checker</h1>
+            <p>Analyze your password security with intelligent analysis</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-navigation">
+            <a href="{{ url_for('home') }}" class="nav-link active">
+                Home
+            </a>
+
+            <a href="{{ url_for('history') }}" class="nav-link">
+                Analysis History
+            </a>
+
+            <a href="{{ url_for('about') }}" class="nav-link">
+                About
+            </a>
+        </nav>
+
+        <main class="checker-card">
+
+            <h2>Check Your Password</h2>
+
+            <label for="password">Enter Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter a test password"
+                    autocomplete="new-password"
+                    spellcheck="false"
+                >
+
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+            </div>
+
+            <button type="button" id="analyzeBtn">
+                Analyze Password
+            </button>
+
+            <section class="result">
+                <h3>Password Strength</h3>
+
+                <div class="strength-meter">
+                    <div id="strengthBar"></div>
+                </div>
+
+                <p id="strengthText">Not analyzed</p>
+                <p id="scoreText">Score: - / 4</p>
+
+                <p id="commonWarning" class="warning" hidden>
+                    Common password detected. Choose a unique password.
+                </p>
+            </section>
+
+            <section class="suggestions">
+                <h3>Security Recommendations</h3>
+
+                <ul id="suggestionList">
+                    <li>Enter a password to begin.</li>
+                </ul>
+            </section>
+
+            <button type="button" id="resetBtn" class="reset-button">
+                Reset
+            </button>
+
+        </main>
+
+        <footer>
+            <p>Password Strength Checker | Cybersecurity Project</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
